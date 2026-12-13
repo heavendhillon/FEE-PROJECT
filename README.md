@@ -1,66 +1,25 @@
-# Forge Athletic Club Website
+# Forge Athletic Club (React + Vite)
 
-A responsive, single-page website project for Forge Athletic Club in Ludhiana. It brings training programmes, class schedules, coach profiles, membership plans, fitness tools and free-trial enquiries into one experience.
+    npm install
+    npm run dev
 
-## Features
+- `src/App.jsx` – page layout and shared state (user, popup, bookings)
+- `src/components/` – one file per section
+- `src/data/data.js` – programs, coaches, timetable, foods
+- `src/utils.js` – localStorage and form validation
 
-- Browse and filter training programmes by goal.
-- Filter the weekly timetable by day and class type.
-- Explore coach profiles and programme details in interactive dialogs.
-- Compare membership plans and switch between monthly and yearly billing.
-- Use a BMI estimator, calorie and macro calculator, food tracker and water tracker.
-- Submit a free-trial enquiry and receive on-page feedback.
-- Use the newsletter sign-up form for an on-page subscription confirmation.
-- Switch the site theme, browse FAQs and testimonials, and navigate between page sections.
+## Member dashboard
+After logging in, click **My dashboard** for your plan, receipts, requests, and the workout and body weight tracker.
 
-## Built With
+## Payments
+Choose a plan → log in or register → pay. Demo mode by default:
+card 4111 1111 1111 1111 (any future expiry and CVV). A card ending 0002, e.g. 4000 0000 0000 0002, is declined.
 
-- HTML5
-- CSS3, including responsive layouts
-- Vanilla JavaScript
-- Browser `localStorage` for demo data and saved preferences
+For Razorpay's test checkout, create `.env` with `VITE_RAZORPAY_KEY_ID=rzp_test_...` and restart. Never put the key secret in this project.
+Before taking real money, add a backend that creates the order, verifies the signature and stores the membership.
 
-The project does not use a JavaScript framework or require a package installation.
+Login data is stored in the browser (demo only, no backend).
 
-## Run Locally
-
-1. Clone or download the repository.
-2. Open a terminal in the project folder.
-3. Start a simple local server:
-
-   ```bash
-   python -m http.server 8000
-   ```
-
-4. Open [http://localhost:8000/forgefitness.html](http://localhost:8000/forgefitness.html) in a browser.
-
-You can also open `forgefitness.html` directly. A local server is recommended for more consistent browser behavior.
-
-## Project Structure
-
-```text
-forgefitness.html    # Page structure, styles and JavaScript interactions
-README.md            # Project documentation
-```
-
-The current implementation keeps the HTML, CSS and JavaScript in one file. Programme, timetable, coach, testimonial and food data are defined in the page's script.
-
-## Data and Privacy
-
-This is a front-end demo. Enquiries, newsletter sign-ups, meal selections and selected preferences are stored in the visitor's browser using `localStorage`. These forms do not send data to a server or notify the gym. Clearing the browser's site data removes locally saved entries and preferences.
-
-## Before Publishing
-
-- The enquiry form displays validation feedback, but the current submit handler does not stop invalid entries from being saved. Add a check that exits the handler when validation fails.
-- Connect the enquiry form to a secure backend before using it to receive real customer information.
-- Review the phone, WhatsApp, map and social links, and confirm the address and opening hours.
-- Confirm the accuracy and permission to publish all coach details, testimonials, prices and fitness claims.
-- The page loads fonts, images and the map from external services, so those elements require an internet connection. Confirm that externally hosted images are suitable for your use.
-
-## Deployment
-
-The site is static and can be hosted on GitHub Pages or another static hosting service. For a repository root URL, rename `forgefitness.html` to `index.html` or configure the host to use it as the entry page.
-
-## License
-
-No license has been specified for this project.
+## Login and password reset
+Forgot password runs in demo mode: the reset code is shown on screen because there is no server to email it.
+Do not use this for real accounts; a backend must send the code and verify it.
